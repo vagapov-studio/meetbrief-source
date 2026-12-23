@@ -4,6 +4,10 @@ MeetBrief превращает текстовую расшифровку вст�
 
 Рабочая версия: https://meetbrief-vagapov.netlify.app/
 
+![MeetBrief — результаты встречи](screenshots/meeting-results.png)
+
+[Публичная витрина и дополнительные скриншоты](https://github.com/vagapov-studio/meetbrief). Изображения получены в локальном тестовом режиме на вымышленных данных.
+
 ## Локальный запуск
 
 Требования: Node.js 22.12+ и npm.
