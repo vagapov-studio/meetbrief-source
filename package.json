@@ -1,0 +1,19 @@
+{
+  "name": "meetbrief",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env.local server/dev.mjs",
+    "demo": "node server/dev.mjs --mock",
+    "test": "node --test",
+    "check": "node --check public/app.js && node --test"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.15",
+    "@netlify/identity": "2.0.1"
+  }
+}

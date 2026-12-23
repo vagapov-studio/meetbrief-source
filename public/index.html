@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f2f2f7">
+  <meta name="description" content="MeetBrief — превратите расшифровку встречи в короткое резюме и конкретные задачи.">
+  <title>MeetBrief — итоги встреч без лишних слов</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <!-- Навигация: история и переключение темы. -->
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="MeetBrief, на главную">
+        <svg class="brand-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#193d35"/><path d="M9 12.5h18M9 18h13M9 23.5h8" stroke="#c4eebf" stroke-width="2.5" stroke-linecap="round"/><circle cx="26.5" cy="23.5" r="3" fill="#f2ffdf"/></svg>
+        <span>MeetBrief<span class="brand-period">.</span></span>
+      </a>
+      <div class="header-actions">
+        <button class="header-history" id="history-button" type="button" aria-label="Мои встречи"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.7"/><path d="M5 20v-2a7 7 0 0 1 14 0v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Мои встречи</span></button>
+        <button class="theme-switch" id="theme-switch" type="button" aria-pressed="false" aria-label="Включить тёмную тему">
+          <svg class="theme-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.4 1.4m-10.6 10.6-1.4 1.4M18.7 18.7l-1.4-1.4M6.7 6.7 5.3 5.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="4.3" stroke="currentColor" stroke-width="1.7"/></svg>
+          <svg class="theme-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.4 15.4a8.7 8.7 0 0 1-11.8-11.8 8.7 8.7 0 1 0 11.8 11.8Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="main">
+    <section class="intro" aria-labelledby="title">
+      <div class="intro-copy">
+        <h1 id="title">Итоги встреч.<br><span>Без лишних слов.</span></h1>
+        <p>Из расшифровки — к решениям и задачам.</p>
+      </div>
+      <div class="intro-illustration" aria-hidden="true">
+        <div class="illustration-note"><span></span><span></span><span></span><span></span></div>
+        <div class="illustration-flow"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="illustration-result"><i></i><span></span><i></i><span></span><i></i><span></span></div>
+      </div>
+    </section>
+    <!-- Основной экран разделён на расшифровку и результаты. -->
+    <section class="workspace" aria-label="Рабочие панели">
+      <form class="panel input-panel" id="brief-form" novalidate>
+        <div class="panel-header">
+          <div class="panel-heading"><h2>Расшифровка</h2><p>Вставьте текст разговора</p></div>
+          
+        </div>
+        <div class="field-tools">
+          <label for="source">Текст встречи</label>
+          <div class="action-links">
+            <button type="button" class="text-button" id="paste"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="5" y="4.5" width="11" height="13" rx="2" stroke="currentColor" stroke-width="1.4"/><rect x="7.5" y="2.5" width="6" height="4" rx="1.3" fill="var(--card)" stroke="currentColor" stroke-width="1.4"/><path d="M8 10h5m-5 3h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Вставить</button>
+            <button type="button" class="text-button" id="example"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 3.5h7L16 6.5v10H6zM13 3.5v3h3M8.5 10h5M8.5 13h5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>Вставить пример</button>
+            <span class="divider"></span>
+            <button type="button" class="text-button clear-button" id="clear" disabled>Очистить</button>
+          </div>
+        </div>
+        <div class="source-frame"><textarea id="source" name="source" spellcheck="true" maxlength="24000" aria-describedby="counter error privacy-note" placeholder="Например: «Договорились выпустить первую версию в пятницу. Аня подготовит макет, Борис проверит форму…»"></textarea><div id="source-highlight" class="source-highlight" aria-hidden="true" hidden></div><p class="error" id="error" role="alert" hidden></p></div>
+        <div class="field-footer"><span id="counter" aria-live="off">0 / 24 000</span><span>символов</span></div>
+        <div class="privacy" id="privacy-note"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="5.5" y="8.5" width="9" height="7" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M7.5 8.5V7a2.5 2.5 0 0 1 5 0v1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Только вымышленные данные, без личных сведений и тайн. Текст передаётся AI для анализа.</span></div>
+        <button id="run" type="submit" class="primary">
+          <span class="run-icon" aria-hidden="true"><svg class="spark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5c1.2 5.7 3.8 8.3 9.5 9.5-5.7 1.2-8.3 3.8-9.5 9.5C10.8 15.8 8.2 13.2 2.5 12 8.2 10.8 10.8 8.2 12 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <svg class="run-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span id="run-label">Сформировать итог</span><span class="shortcut" aria-hidden="true">⌘ / Ctrl ↵</span>
+          <svg class="run-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+      <section class="panel result-panel" aria-labelledby="result-heading">
+        <div id="result-sticky-stack" class="result-sticky-stack"><div class="panel-header">
+          <div class="panel-heading"><div class="result-title-row"><h2 id="result-heading">Итоги встречи</h2><button type="button" id="edit-meeting-title" class="title-edit" aria-label="Изменить название встречи" title="Изменить название встречи" hidden><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m12.9 4.3 2.8 2.8M4 16l.8-3.6 8-8a1.8 1.8 0 0 1 2.5 0l.3.3a1.8 1.8 0 0 1 0 2.5l-8 8L4 16Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><p id="result-subtitle">Решения и поручения</p></div>
+          <div class="result-header-actions"><button type="button" id="save-meeting-top" class="header-save" aria-label="Сохранить встречу" hidden><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 3.5h8l2.5 2.5v10.5H4.5v-13H5Zm2 0V8h6V3.5M7 16.5v-5h6v5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span>Сохранить встречу</span></button><div id="result-badge" class="result-badge">Ожидает текста</div>
+        <div class="task-export-actions" id="result-actions" hidden>
+          <button type="button" id="copy" class="toolbar-icon" aria-label="Копировать все итоги" title="Копировать все итоги"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7.5" y="6.5" width="8" height="10" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M12.5 6.5V5A1.5 1.5 0 0 0 11 3.5H5.5A1.5 1.5 0 0 0 4 5v8a1.5 1.5 0 0 0 1.5 1.5H7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+          <button type="button" class="toolbar-icon" id="download" aria-label="Скачать всё .txt" title="Скачать всё .txt"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.5v9m-3.7-3.7L10 12.5l3.7-3.7M4 13.5v2A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5v-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+</div>
+        </div>
+
+        </div>
+        <div id="result" class="result" aria-live="polite" aria-busy="false">
+          <div class="empty-state">
+            <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 72 72" fill="none"><rect width="72" height="72" rx="24" fill="#eef4ef"/><rect x="20" y="16" width="32" height="40" rx="7" stroke="#628679" stroke-width="1.6"/><path d="M27 28h18m-18 7h13m-13 7h16" stroke="#628679" stroke-width="1.6" stroke-linecap="round"/><circle cx="50" cy="51" r="10" fill="#193d35"/><path d="M45.5 51l3 3 5.5-6" stroke="#daeecb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>Всё главное — здесь</h3>
+            <p>Вставьте расшифровку и сформируйте итог.</p>
+            <div class="empty-hints"><span>Резюме</span><span>Список задач</span></div>
+          </div>
+        </div>
+        <p class="screen-reader" id="action-status" role="status"></p>
+      </section>
+    </section>
+    <footer class="footer"><nav aria-label="Документы демонстрации"><a href="/rules.html">Правила демонстрации</a><a href="/privacy.html">Конфиденциальность</a></nav><span>Важные детали лучше сверить с расшифровкой.</span></footer>
+  </main>
+  <!-- Формы личного кабинета открываются поверх основного экрана. -->
+  <dialog id="auth-dialog" class="app-dialog" aria-labelledby="auth-title">
+    <div class="dialog-top"><div><span class="dialog-kicker">MEETBRIEF · АККАУНТ</span><h2 id="auth-title">Вход в аккаунт</h2><p id="auth-subtitle">Сохраняйте встречи и возвращайтесь к ним в любое время.</p></div><button type="button" class="dialog-close" data-close aria-label="Закрыть"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5.5 5.5 9 9m0-9-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>
+    <form id="auth-form" class="dialog-form" novalidate>
+      <label id="auth-name-field" hidden>Имя<input id="auth-name" type="text" maxlength="60" autocomplete="name" placeholder="Ваше имя" aria-describedby="auth-name-hint"><span class="field-hint" id="auth-name-hint">Укажите настоящее имя, чтобы MeetBrief мог выделить ваши поручения в расшифровках.</span></label>
+      <label id="auth-email-field">Электронная почта<input id="auth-email" type="email" maxlength="160" autocomplete="email" placeholder="name@example.com" required></label>
+      <label id="auth-password-field">Пароль<div class="password-wrap"><input id="auth-password" type="password" minlength="10" maxlength="128" autocomplete="current-password" aria-describedby="password-hint" placeholder="Введите пароль" required><button id="password-eye" type="button" class="password-eye" aria-label="Удерживайте, чтобы показать пароль" title="Удерживайте, чтобы показать пароль"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3-6 9.5-6 9.5 6 9.5 6-3 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.6" stroke="currentColor" stroke-width="1.7"/><path class="eye-slash" d="m4 4 16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div><span id="password-hint" class="field-hint">От 10 до 128 символов.</span></label>
+      <section id="otp-field" hidden class="otp-field">
+        <p id="otp-instructions" class="otp-instructions">Введите код из письма.</p>
+        <label>Код подтверждения<input id="auth-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></label>
+        <button type="button" class="dialog-link" id="otp-resend">Отправить код повторно</button>
+      </section>
+      <section id="auth-mail-screen" class="auth-mail-screen" hidden>
+        <div class="mail-emblem"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="11" width="34" height="26" rx="7" stroke="currentColor" stroke-width="2.2"/><path d="m9 15 12 10a5 5 0 0 0 6 0l12-10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p>Мы отправили письмо на адрес</p><strong id="auth-mail-address"></strong>
+        <p>Откройте письмо и перейдите по ссылке, чтобы подтвердить адрес и войти в аккаунт.</p>
+        <div class="mail-help"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.3"/><path d="M10 9v4m0-6.5v.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Если письма нет, проверьте папку «Спам».</span></div>
+      </section>
+      <p id="auth-error" class="dialog-message" role="alert" hidden></p>
+      <button type="submit" id="auth-submit" class="dialog-primary">Войти</button>
+      <button type="button" id="auth-switch" class="dialog-link">Нет аккаунта? Зарегистрироваться</button>
+    </form>
+    <p id="auth-registration-closed" class="dialog-note" hidden>Открытая регистрация закрыта. Демонстрация доступна без аккаунта.</p>
+    <p class="dialog-note">Гостевая история доступна без входа. Облачный аккаунт — отдельный режим.</p>
+  </dialog>
+  <dialog id="history-dialog" class="app-dialog history-dialog" aria-labelledby="history-title"><div id="history-content" class="history-content">
+    <div class="dialog-top"><div><span class="dialog-kicker">MEETBRIEF · ЛИЧНЫЙ КАБИНЕТ</span><h2 id="history-title">Мои встречи</h2><div class="history-profile-line"><p id="history-user"></p><button id="edit-profile-name" type="button" class="profile-name-edit" aria-label="Изменить имя профиля" title="Изменить имя профиля"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m12.9 4.3 2.8 2.8M4 16l.8-3.6 8-8a1.8 1.8 0 0 1 2.5 0l.3.3a1.8 1.8 0 0 1 0 2.5l-8 8L4 16Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div><button type="button" class="dialog-close" data-close aria-label="Закрыть"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5.5 5.5 9 9m0-9-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>
+    <div id="registration-success" class="registration-success" role="status" hidden><div class="registration-check"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><strong>Регистрация прошла успешно</strong><p>Ваш адрес подтверждён. Теперь можно сохранять встречи.</p></div><button type="button" id="registration-success-close" class="mail-dismiss" aria-label="Закрыть уведомление">×</button></div>
+    <div class="history-tools"><input type="search" id="history-search" aria-label="Поиск встреч" placeholder="Найти по названию"><button type="button" class="dialog-primary compact" id="new-meeting">+ Новая встреча</button></div>
+    <div class="folder-bar"><div id="history-folders" class="folder-tabs" aria-label="Папки встреч"></div><button id="new-folder" type="button" class="folder-add" title="Создать папку" aria-label="Создать папку"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5h5l2 2h7v9H3V5Zm10 4v5m-2.5-2.5h5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg> Папка</button></div>
+    <form id="history-folder-create" class="folder-create" novalidate hidden><input id="history-folder-name" maxlength="60" aria-label="Название новой папки" placeholder="Название папки"><button type="submit" class="dialog-primary compact">Создать</button><button type="button" id="history-folder-cancel" class="secondary">Отмена</button></form>
+    <p id="history-status" class="history-status" role="status"></p>
+    <div id="history-list" class="history-list"></div>
+    <div class="dialog-bottom"><span id="history-location">Сохранено только в этом браузере, без синхронизации.</span><button id="cloud-login" class="dialog-link" type="button">Войти в аккаунт</button><button id="logout" class="dialog-link" type="button" hidden>Выйти из аккаунта</button></div></div>
+  </dialog>
+  <dialog id="name-dialog" class="app-dialog name-dialog" aria-labelledby="name-title"><div id="name-content" class="history-content">
+    <div class="dialog-top"><div><span class="dialog-kicker">MEETBRIEF · ВСТРЕЧА</span><h2 id="name-title">Сохранить встречу</h2><p id="name-subtitle">Выберите понятное название.</p></div><button type="button" class="dialog-close" data-close aria-label="Закрыть"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5.5 5.5 9 9m0-9-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>
+    <form id="name-form" class="dialog-form" novalidate><label id="meeting-name-field"><span id="meeting-name-label">Название встречи</span><input id="meeting-name" maxlength="100" placeholder="Например, планирование релиза" required></label>
+      <div id="meeting-folder-field" class="folder-field"><span id="meeting-folder-label">Папка</span><button type="button" id="meeting-folder-choice" class="choice-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="meeting-folder-options" aria-labelledby="meeting-folder-label meeting-folder-value"><span id="meeting-folder-value">Общая</span><span class="choice-chevron" aria-hidden="true"></span></button><div id="meeting-folder-options" class="choice-list" role="listbox" aria-label="Папки встреч" hidden></div><div id="save-folder-create" class="folder-create" hidden><input id="save-folder-name" maxlength="60" aria-label="Название новой папки" placeholder="Название новой папки"><button type="button" id="save-folder-submit" class="dialog-primary compact">Создать</button><button type="button" id="save-folder-cancel" class="secondary">Отмена</button></div></div><p class="dialog-message" id="name-error" role="alert" hidden></p><button id="name-submit" class="dialog-primary" type="submit">Сохранить</button></form></div>
+  </dialog>
+  <dialog id="confirm-dialog" class="app-dialog name-dialog" aria-labelledby="confirm-title">
+    <div class="dialog-top"><div><h2 id="confirm-title">Подтвердить действие</h2><p id="confirm-text"></p></div><button type="button" class="dialog-close" data-close aria-label="Закрыть"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5.5 5.5 9 9m0-9-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>
+    <div class="confirm-actions"><button type="button" class="secondary" data-close>Отмена</button><button type="button" id="confirm-action" class="dialog-primary danger">Подтвердить</button></div>
+  </dialog>
+</body>
+</html>
